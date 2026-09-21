@@ -1,0 +1,20 @@
+{
+  "name": "syntropic",
+  "interface": {
+    "displayName": "Syntropic"
+  },
+  "plugins": [
+    {
+      "name": "syntropic",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syntropic"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
