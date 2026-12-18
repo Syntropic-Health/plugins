@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "syntropic",
+  "version": "0.1.1",
+  "description": "Connect to your Syntropic organization for messages, knowledge, tasks, and practice workflows.",
+  "author": {
+    "name": "Syntropic",
+    "url": "https://github.com/Syntropic-Health"
+  },
+  "homepage": "https://github.com/Syntropic-Health/plugins",
+  "repository": "https://github.com/Syntropic-Health/plugins",
+  "keywords": [
+    "syntropic",
+    "mcp",
+    "practice-management"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Syntropic",
+        "shortDescription": "Connect to your Syntropic organization.",
+        "longDescription": "Search team messages and knowledge, review tasks, and use practice workflows in Syntropic. Select your organization during sign-in. Available tools and data depend on your account permissions.",
+        "developerName": "Syntropic",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://platform.syntropic.com",
+        "defaultPrompt": [
+          "Find messages in a Syntropic channel.",
+          "Search the Syntropic knowledge base.",
+          "Show my pending Syntropic tasks."
+        ],
+        "brandColor": "#512866",
+        "composerIcon": "./assets/logo.jpg",
+        "logo": "./assets/logo.jpg"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "syntropic-platform",
+  "version": "0.1.1",
+  "description": "Manage Syntropic Platform Atlas articles, product updates, and shared staff roles.",
+  "author": {
+    "name": "Syntropic",
+    "url": "https://github.com/Syntropic-Health"
+  },
+  "homepage": "https://github.com/Syntropic-Health/plugins",
+  "repository": "https://github.com/Syntropic-Health/plugins",
+  "keywords": [
+    "syntropic",
+    "mcp",
+    "administration"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Syntropic Platform",
+        "shortDescription": "Manage Syntropic Platform",
+        "longDescription": "Maintain platform Atlas articles, draft changelog entries, and review shared roles and permissions. Choose platform during sign-in and use your Syntropic Platform account.",
+        "developerName": "Syntropic",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://platform.syntropic.com",
+        "defaultPrompt": [
+          "List my Syntropic Platform Atlas groups.",
+          "Show upcoming scheduled changelog entries and their audiences.",
+          "List shared staff roles and how many accounts use each one."
+        ],
+        "brandColor": "#512866",
+        "composerIcon": "./assets/logo.webp",
+        "logo": "./assets/logo.webp"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "syntropic-platform",
+  "displayName": "Syntropic Platform",
+  "version": "0.1.1",
+  "description": "Manage Syntropic Platform Atlas articles, product updates, and shared staff roles.",
+  "author": {
+    "name": "Syntropic",
+    "url": "https://github.com/Syntropic-Health"
+  },
+  "homepage": "https://github.com/Syntropic-Health/plugins",
+  "repository": "https://github.com/Syntropic-Health/plugins",
+  "keywords": [
+    "syntropic",
+    "mcp",
+    "administration"
+  ],
+  "icon": "./assets/logo.webp"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "syntropic",
+  "owner": {
+    "name": "Syntropic"
+  },
+  "plugins": [
+    {
+      "name": "syntropic",
+      "source": "./plugins/syntropic",
+      "description": "Connect to your Syntropic organization for messages, knowledge, tasks, and practice workflows."
+    },
+    {
+      "name": "syntropic-platform",
+      "source": "./plugins/syntropic-platform",
+      "description": "Manage Syntropic Platform Atlas articles, product updates, and shared staff roles."
+    }
+  ]
+}

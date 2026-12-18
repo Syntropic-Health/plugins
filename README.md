@@ -1,56 +1,66 @@
 # Syntropic plugins
 
-<img src="plugins/syntropic/assets/logo.jpg" alt="Syntropic logo" width="160">
+Choose the plugin for the account you use. Both work with Codex, Claude Desktop, and Claude Code.
 
-The Syntropic plugin marketplace for Codex. Connect to your Syntropic organization to work with team messages, knowledge, tasks, and practice workflows.
+| Plugin | Who uses it | Example request | Claude Desktop |
+| --- | --- | --- | --- |
+| <img src="plugins/syntropic/assets/logo.jpg" alt="" width="48"> **Syntropic** | Organization staff | Show my pending tasks. | [Download ZIP](https://github.com/Syntropic-Health/plugins/raw/refs/heads/main/downloads/syntropic.zip) |
+| <img src="plugins/syntropic-platform/assets/logo.webp" alt="" width="48"> **Syntropic Platform** | Platform administrators | List scheduled changelog entries. | [Download ZIP](https://github.com/Syntropic-Health/plugins/raw/refs/heads/main/downloads/syntropic-platform.zip) |
 
-## Install
+## Sign in
 
-Add this marketplace with the Codex CLI:
+- **Syntropic** connects to your organization's messages, knowledge, tasks, and practice workflows. Enter your organization's tenant name and check the organization on the consent page.
+- **Syntropic Platform** manages Platform Atlas content, changelog entries, and shared staff roles. Enter `platform` at **Choose your organization** and sign in with your platform account. Confirm that the consent page says **Syntropic Platform**.
+
+Both plugins use `https://platform.syntropic.com/mcp`. Syntropic determines access from the authenticated account and its permissions. Installing a plugin grants no additional privileges. If your client reuses a connection for this URL, check the account before proceeding. Use separate client profiles if you need to keep two accounts signed in and the client combines them.
+
+## Codex
+
+Add the marketplace once.
 
 ```sh
 codex plugin marketplace add Syntropic-Health/plugins
+```
+
+If you already have the GitHub marketplace, refresh it with `codex plugin marketplace upgrade syntropic`. Run the install command for each account you use.
+
+```sh
 codex plugin add syntropic@syntropic
+codex plugin add syntropic-platform@syntropic
 ```
 
-In the Codex app, refresh the Plugins page to see the installed Syntropic plugin. Start a new task so Codex loads the plugin's tools.
+Refresh the Plugins page and start a new task. Use `codex mcp list` to check the server names. If prompted, complete sign-in for the selected connection. You can also run `codex mcp login syntropic` or `codex mcp login syntropic-platform`.
 
-## Connect your organization
+## Claude Desktop
 
-Use the plugin's connection prompt to sign in to Syntropic. When prompted, enter your organization's tenant name, sign in, and approve access.
+1. Download the ZIP for your account from the table above. Keep it zipped.
+2. Open [Customize](https://claude.ai/customize) and choose **Plugins**. Use **Add** and **Upload plugin** to select that ZIP. If the sidebar shows **Plugins**, start there.
+3. Connect the included MCP server and complete the sign-in steps above. In a managed workspace, an owner may need to enable the connector first.
 
-Every organization uses the same MCP endpoint:
+For a connection without the bundled skill, add a custom web connector in **Connectors** with the same MCP URL and OAuth. See [Claude plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and [Claude connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
-```text
-https://platform.syntropic.com/mcp
+## Claude Code
+
+To install directly from GitHub, add the marketplace once, then run the install command for the plugin you need. Skip this if the plugin already synced from your Claude account.
+
+```sh
+claude plugin marketplace add Syntropic-Health/plugins
+claude plugin install syntropic@syntropic
+claude plugin install syntropic-platform@syntropic
 ```
 
-The organization is selected during authorization. You do not need a separate package or endpoint configuration for each tenant. Each user signs in with their own account. Installing the plugin does not grant membership in a Syntropic organization or change that user's permissions.
+Open `/mcp` to check the connection and sign in.
 
-## Example requests
+## Check the account before editing
 
-- Find messages in a Syntropic channel.
-- Search the Syntropic knowledge base.
-- Show my pending Syntropic tasks.
-
-Available tools and data depend on the connected user's permissions.
+Start with the read-only example for your account. A Platform connection should offer `list_roles` and `list_changelog_entries`. A staff connection should only offer the tools granted to that staff account. Both accounts can have Atlas tools. If the tools or organization are unexpected, reconnect before making changes. Shared role changes can affect multiple organizations.
 
 ## Workspace installation
 
-A workspace admin can import this repository through **Admin > Plugins > Add > Import marketplace**. Use `https://github.com/Syntropic-Health/plugins` as the source and leave the path empty. Set access for the intended workspace roles after import.
+A ChatGPT workspace admin can import this repository through **Admin → Plugins → Add → Import marketplace**. Use `https://github.com/Syntropic-Health/plugins` as the source and leave the path empty. Set access for the intended workspace roles. See [workspace plugin management](https://learn.chatgpt.com/docs/enterprise/plugin-management) for supported clients and app connection requirements.
 
-This package declares a remote MCP server in `.mcp.json`. Workspace imports of this form are currently marked **Desktop only**. See [OpenAI's workspace plugin documentation](https://learn.chatgpt.com/docs/enterprise/plugin-management) for supported clients and app connection requirements.
+## Maintaining the plugins
 
-## Package contents
+The Codex catalog is in `.agents/plugins/marketplace.json`. The Claude catalog is in `.claude-plugin/marketplace.json`. Both reference the same plugin directories under `plugins/`. Keep the portable, Codex and Claude manifests in sync when changing a plugin's version, connection or branding.
 
-```text
-.agents/plugins/marketplace.json
-plugins/syntropic/
-  .codex-plugin/plugin.json
-  .mcp.json
-  assets/logo.jpg
-```
-
-The marketplace is named `syntropic`, and the plugin is named `syntropic`. The package contains connection metadata and the Syntropic icon. Authentication is handled by the MCP client's sign-in flow; credentials are not part of the package.
-
-For the package and marketplace formats, see [OpenAI's plugin packaging documentation](https://developers.openai.com/plugins/build/plugins).
+Run `python3 scripts/package_claude.py` to rebuild the two Desktop archives, then `python3 scripts/package_claude.py --check` to check for stale files. Commit the updated ZIPs with the source. See [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins) and the [Claude plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference).

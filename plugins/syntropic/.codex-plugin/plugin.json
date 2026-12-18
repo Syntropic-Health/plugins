@@ -1,7 +1,7 @@
 {
   "name": "syntropic",
-  "version": "0.1.0",
-  "description": "Connect Codex to your Syntropic organization for messages, knowledge, tasks, and practice workflows.",
+  "version": "0.1.1",
+  "description": "Connect to your Syntropic organization for messages, knowledge, tasks, and practice workflows.",
   "author": {
     "name": "Syntropic",
     "url": "https://github.com/Syntropic-Health"
@@ -33,5 +33,6 @@
     "brandColor": "#512866",
     "composerIcon": "./assets/logo.jpg",
     "logo": "./assets/logo.jpg"
-  }
+  },
+  "skills": "./skills/"
 }
